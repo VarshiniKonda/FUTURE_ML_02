@@ -1,0 +1,61 @@
+Ticket Subject,Ticket Description,Ticket Category,Ticket Priority,Dataset Kind
+Duplicate charge on invoice,An urgent duplicate charge appeared on the monthly invoice and needs correction today.,Billing Inquiry,High,synthetic-demo
+Payment taken twice,The payment page timed out but the account was charged twice; please investigate this urgent billing error.,Billing Inquiry,High,synthetic-demo
+Incorrect renewal amount,The renewal total is much higher than expected and the account may be charged again shortly.,Billing Inquiry,High,synthetic-demo
+Invoice payment error,An error marked the invoice unpaid after payment and service access is at risk.,Billing Inquiry,High,synthetic-demo
+Question about invoice total,Could you review one line on the latest invoice when the billing team has a chance?,Billing Inquiry,Medium,synthetic-demo
+Update payment method,Please help me change the payment method for next month's subscription.,Billing Inquiry,Medium,synthetic-demo
+Credit not showing,The account credit is not visible on the current invoice; please check the balance.,Billing Inquiry,Medium,synthetic-demo
+Need another receipt,Please send a receipt for the recent plan payment when convenient.,Billing Inquiry,Medium,synthetic-demo
+Invoice date question,Where can I find the date the next invoice will be issued?,Billing Inquiry,Low,synthetic-demo
+Billing address instructions,How do I update the billing address in the account settings?,Billing Inquiry,Low,synthetic-demo
+Tax line explanation,Please explain what the tax line on the invoice represents.,Billing Inquiry,Low,synthetic-demo
+Download old invoice,I would like to know where archived invoices can be downloaded.,Billing Inquiry,Low,synthetic-demo
+Service is unavailable,The support portal is down for our team and we cannot submit requests; please investigate immediately.,Technical Issue,High,synthetic-demo
+Application crashes at launch,The application crashes every time it opens and work is blocked until it is fixed.,Technical Issue,High,synthetic-demo
+Login failure after update,An update caused a login failure and the team is unable to access the workspace.,Technical Issue,High,synthetic-demo
+Urgent synchronization outage,Data synchronization has stopped completely and the latest changes are unavailable.,Technical Issue,High,synthetic-demo
+Intermittent sync delay,Updates sometimes take several minutes to appear; could you help check the synchronization?,Technical Issue,Medium,synthetic-demo
+Printer connection issue,The office printer disconnects occasionally after the latest client update.,Technical Issue,Medium,synthetic-demo
+Search results incomplete,"Search results seem incomplete for some terms, though the rest of the site works.",Technical Issue,Medium,synthetic-demo
+Cannot change profile setting,I cannot save one profile setting and would appreciate troubleshooting advice.,Technical Issue,Medium,synthetic-demo
+Install desktop application,Where are the instructions for installing the desktop application?,Technical Issue,Low,synthetic-demo
+Change display preference,How can I switch the interface to a darker display theme?,Technical Issue,Low,synthetic-demo
+Export a local log,Please point me to the steps for exporting a diagnostic log.,Technical Issue,Low,synthetic-demo
+Supported browser question,Which browsers are supported for accessing the dashboard?,Technical Issue,Low,synthetic-demo
+Stop renewal before charge,Please cancel the subscription immediately because another renewal charge is due today.,Cancellation Request,High,synthetic-demo
+Close workspace access,The account must be closed urgently and all renewals should stop at once.,Cancellation Request,High,synthetic-demo
+Cancel duplicate subscriptions,Two active plans are renewing and one must be cancelled before the next charge.,Cancellation Request,High,synthetic-demo
+Immediate cancellation needed,Please end the plan right away; the renewal is scheduled soon and should not proceed.,Cancellation Request,High,synthetic-demo
+Cancel at next renewal,I would like the subscription to end at the next renewal date; please confirm the steps.,Cancellation Request,Medium,synthetic-demo
+Remove an unused seat,Please cancel one unused team seat before the upcoming billing cycle.,Cancellation Request,Medium,synthetic-demo
+End the trial,Could you help schedule cancellation of the trial at its end date?,Cancellation Request,Medium,synthetic-demo
+Confirm cancellation process,What information is needed to submit a cancellation request for this plan?,Cancellation Request,Medium,synthetic-demo
+Cancellation policy question,Where can I read the cancellation policy before deciding about my plan?,Cancellation Request,Low,synthetic-demo
+Pause instead of cancel,Is it possible to pause a subscription rather than cancel it?,Cancellation Request,Low,synthetic-demo
+Remove optional add-on,I no longer need an optional add-on; please explain how to remove it.,Cancellation Request,Low,synthetic-demo
+Trial end date,How can I check when the current trial period ends?,Cancellation Request,Low,synthetic-demo
+Urgent compatibility question,Please confirm immediately whether the new device works with the latest desktop release.,Product Inquiry,High,synthetic-demo
+Feature unavailable after purchase,The advertised export feature is not available in our plan and we need an urgent clarification.,Product Inquiry,High,synthetic-demo
+Safety notice for device,There may be a safety issue with the device behavior; please advise as soon as possible.,Product Inquiry,High,synthetic-demo
+Product specification mismatch,The specifications shown during purchase differ from the product information received; please review promptly.,Product Inquiry,High,synthetic-demo
+Plan feature availability,Does the standard plan include scheduled exports and shared dashboards?,Product Inquiry,Medium,synthetic-demo
+Device compatibility details,Could you confirm whether this model supports the current operating system version?,Product Inquiry,Medium,synthetic-demo
+Storage limit information,What is the included storage limit for a team workspace?,Product Inquiry,Medium,synthetic-demo
+Language support question,Please let me know which interface languages are currently available.,Product Inquiry,Medium,synthetic-demo
+Where to find product guide,Where can I read the user guide for the basic features?,Product Inquiry,Low,synthetic-demo
+Available plan options,Could you share a comparison of the available subscription plans?,Product Inquiry,Low,synthetic-demo
+Accessory compatibility,Is there a list of compatible accessories for this device?,Product Inquiry,Low,synthetic-demo
+Product update schedule,How often are product updates normally released?,Product Inquiry,Low,synthetic-demo
+Refund not received,The refund has not arrived and the return window is closing; please investigate this urgently.,Refund Request,High,synthetic-demo
+Incorrect refund amount,The refund amount is incorrect and needs urgent review before the case is closed.,Refund Request,High,synthetic-demo
+Refund request for failed service,Service failed during setup and I need an immediate refund review.,Refund Request,High,synthetic-demo
+Urgent refund status,Please check the refund status as soon as possible because the promised date has passed.,Refund Request,High,synthetic-demo
+Refund timeline check,Could you tell me the expected timeline for a refund that is still processing?,Refund Request,Medium,synthetic-demo
+Partial refund question,The returned item was partly refunded; please review the remaining amount.,Refund Request,Medium,synthetic-demo
+Return label request,I would like help getting a return label and understanding the refund process.,Refund Request,Medium,synthetic-demo
+Refund confirmation needed,Please confirm whether the refund request was received and is under review.,Refund Request,Medium,synthetic-demo
+Refund policy information,Where can I find the refund policy for unused services?,Refund Request,Low,synthetic-demo
+Receipt for returned item,Could you provide a receipt showing the refund for a returned item?,Refund Request,Low,synthetic-demo
+Refund method question,Will an approved refund return to the original payment method?,Refund Request,Low,synthetic-demo
+How to request a refund,Please share the normal steps for submitting a refund request.,Refund Request,Low,synthetic-demo

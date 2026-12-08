@@ -1,0 +1,11 @@
+                      precision    recall  f1-score   support
+
+     Billing Inquiry       0.50      0.33      0.40         3
+Cancellation Request       0.50      0.50      0.50         2
+     Product Inquiry       0.67      1.00      0.80         2
+      Refund Request       0.50      0.67      0.57         3
+     Technical Issue       1.00      0.50      0.67         2
+
+            accuracy                           0.58        12
+           macro avg       0.63      0.60      0.59        12
+        weighted avg       0.61      0.58      0.57        12

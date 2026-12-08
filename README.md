@@ -10,19 +10,19 @@ The application cleans customer support ticket text, predicts a support category
 
 Support teams need to organize incoming tickets and identify urgent requests consistently. This project compares TF-IDF text classifiers for category and priority prediction.
 
-## Dataset and Source
+## Dataset
 
-The completed pipeline uses the public Hugging Face dataset:
+The included `data/demo/support_tickets_demo.csv` contains fictional support examples with subject, description, category, and priority labels. It contains no customer data and is included to make a fresh clone runnable.
 
-- Dataset: `gorkemsevinc/customer_support_tickets`
-- Source: https://huggingface.co/datasets/gorkemsevinc/customer_support_tickets
-- Original download URL: https://huggingface.co/datasets/gorkemsevinc/customer_support_tickets/resolve/main/data/train-00000-of-00001.parquet
-- Raw data: `data/raw/support_tickets.csv`
-- Processed data: `data/processed/support_tickets_clean.csv`
+The demo is synthetic. Its reports and model metrics are illustrative only and must not be interpreted as real-world performance.
 
-The priority labels are normalized as `critical` or `high` → `High`, `medium` → `Medium`, and `low` → `Low`. The loader supports flexible subject, description, category, and priority column names.
+To run with an authorized dataset you are permitted to use:
 
-Dataset files are not included in this repository: the source contains customer-email fields and its dataset card does not specify redistribution terms. Download the source from the link above, convert it to CSV, and place it at `data/raw/support_tickets.csv` before running the pipeline. To use another CSV, use that same path and column names similar to those in the dataset or the flexible aliases documented in `src/data_loader.py`.
+```powershell
+python main.py --data data/raw/authorized_tickets.csv
+```
+
+Create `data/raw/` if needed and place your authorized CSV there. The CSV may use flexible subject, description, category, and priority column names (see `src/data_loader.py`). Raw and processed datasets remain excluded by `.gitignore`. Demo and authorized-user models, reports, and visualizations are stored separately so their evaluations are not combined.
 
 ## Technologies
 
@@ -52,20 +52,18 @@ The category and priority tasks each use three TF-IDF pipelines:
 - Logistic Regression with class balancing
 - Linear SVC with class balancing
 
-Models are selected using macro F1 rather than accuracy alone. The complete TF-IDF and classifier pipeline is saved with joblib.
+Models are selected using macro F1 rather than accuracy alone. The complete TF-IDF and classifier pipeline is saved with joblib under `models/demo/` or `models/authorized/`.
 
 ## Model Evaluation
 
-Evaluation reports, model comparison tables, classification reports, and confusion matrices are generated in `outputs/reports/`. Priority explanation is transparent and term-based; it is displayed separately and does not overwrite the trained ML prediction.
+Evaluation reports, model comparison tables, classification reports, and confusion matrices are generated in `outputs/reports/demo/` or `outputs/reports/authorized/`. Demo metrics are explicitly marked synthetic and illustrative. Priority explanation is displayed separately and does not overwrite the trained ML prediction.
 
-Actual completed-run results:
+Demo pipeline results (60 synthetic tickets; illustrative only, not real-world performance):
 
 | Task | Selected model | Accuracy | Macro F1 | Weighted F1 |
 |---|---|---:|---:|---:|
-| Category | Linear SVC | 0.203660 | 0.202603 | 0.202805 |
-| Priority | Linear SVC | 0.399646 | 0.338110 | 0.387050 |
-
-The category and priority results are limited real-dataset evaluation scores; they do not indicate that the project is performing at a production-ready level. Detailed comparison tables and reports are in `outputs/reports/`.
+| Category | Logistic Regression | 0.666667 | 0.638095 | 0.658730 |
+| Priority | Logistic Regression | 0.416667 | 0.407407 | 0.407407 |
 
 ## Installation
 
@@ -73,7 +71,6 @@ The category and priority results are limited real-dataset evaluation scores; th
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
-python -c "import nltk; nltk.download('stopwords')"
 ```
 
 ## Run the ML Pipeline
@@ -81,6 +78,8 @@ python -c "import nltk; nltk.download('stopwords')"
 ```powers
 python main.py
 ```
+
+By default this uses the included synthetic demo CSV and saves its artifacts separately. To use an authorized real dataset, pass its path with `--data`.
 
 ## Launch the Dashboard
 
@@ -96,11 +95,11 @@ pytest -q
 
 ## Limitations
 
-Predictions may underperform for rare classes and domain vocabulary outside the training data. Priority is influenced by class balance and ticket-writing style. Urgency explanations are based on detected phrases and are not a replacement for the trained priority model.
+The small synthetic dataset is only for demonstrating the workflow; results are illustrative and do not estimate real-world performance. For meaningful evaluation, run the pipeline on a sufficiently large, representative, authorized dataset. Predictions may underperform for rare classes and domain vocabulary outside training data. Urgency explanations are based on detected phrases and are not a replacement for the trained priority model.
 
 ## Acknowledgements
 
-Future Interns Machine Learning Internship and the Hugging Face dataset provider `gorkemsevinc`.
+Future Interns Machine Learning Internship. The optional Hugging Face support-ticket dataset is not included; use it only if you have authorization to process and redistribute it.
 
 ## License
 

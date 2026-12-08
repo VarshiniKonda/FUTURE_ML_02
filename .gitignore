@@ -27,9 +27,11 @@ Thumbs.db
 
 # Local datasets are not redistributed. The source data includes customer
 # email fields and its dataset card does not state a redistribution license.
-data/raw/*
-!data/raw/.gitkeep
-data/processed/*.csv
+data/raw/
+data/processed/
+models/authorized/
+outputs/reports/authorized/
+outputs/visualizations/authorized/
 
 # Unneeded pickle exports (model pipelines use joblib and are kept).
 *.pkl

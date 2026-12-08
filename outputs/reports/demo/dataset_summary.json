@@ -1,0 +1,35 @@
+{
+  "rows_before": 60,
+  "rows_after": 60,
+  "missing_values_before": 0,
+  "duplicates_before": 0,
+  "dataset_kind": "synthetic-demo",
+  "total_tickets": 60,
+  "category_counts": {
+    "Billing Inquiry": 12,
+    "Technical Issue": 12,
+    "Cancellation Request": 12,
+    "Product Inquiry": 12,
+    "Refund Request": 12
+  },
+  "priority_counts": {
+    "High": 20,
+    "Medium": 20,
+    "Low": 20
+  },
+  "missing_values": {
+    "Ticket Subject": 0,
+    "Ticket Description": 0,
+    "Ticket Category": 0,
+    "Ticket Priority": 0,
+    "Dataset Kind": 0,
+    "ticket_subject": 0,
+    "ticket_description": 0,
+    "ticket_text": 0,
+    "ticket_category": 0,
+    "ticket_priority": 0,
+    "processed_text": 0
+  },
+  "duplicate_rows": 0,
+  "random_state": 42
+}

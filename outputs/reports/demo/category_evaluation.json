@@ -1,0 +1,230 @@
+{
+  "Naive_Bayes": {
+    "accuracy": 0.5833333333333334,
+    "precision": 0.6333333333333333,
+    "recall": 0.6,
+    "f1_score": 0.5876190476190476,
+    "macro_f1": 0.5876190476190476,
+    "weighted_f1": 0.5706349206349206,
+    "weighted_precision": 0.611111111111111,
+    "weighted_recall": 0.5833333333333334,
+    "per_class_precision": {
+      "Billing Inquiry": 0.5,
+      "Cancellation Request": 0.5,
+      "Product Inquiry": 0.666667,
+      "Refund Request": 0.5,
+      "Technical Issue": 1.0
+    },
+    "per_class_recall": {
+      "Billing Inquiry": 0.333333,
+      "Cancellation Request": 0.5,
+      "Product Inquiry": 1.0,
+      "Refund Request": 0.666667,
+      "Technical Issue": 0.5
+    },
+    "per_class_f1": {
+      "Billing Inquiry": 0.4,
+      "Cancellation Request": 0.5,
+      "Product Inquiry": 0.8,
+      "Refund Request": 0.571429,
+      "Technical Issue": 0.666667
+    },
+    "classification_report": "                      precision    recall  f1-score   support\n\n     Billing Inquiry       0.50      0.33      0.40         3\nCancellation Request       0.50      0.50      0.50         2\n     Product Inquiry       0.67      1.00      0.80         2\n      Refund Request       0.50      0.67      0.57         3\n     Technical Issue       1.00      0.50      0.67         2\n\n            accuracy                           0.58        12\n           macro avg       0.63      0.60      0.59        12\n        weighted avg       0.61      0.58      0.57        12\n",
+    "labels": [
+      "Billing Inquiry",
+      "Cancellation Request",
+      "Product Inquiry",
+      "Refund Request",
+      "Technical Issue"
+    ],
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0,
+        2,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        2,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        1
+      ]
+    ]
+  },
+  "Logistic_Regression": {
+    "accuracy": 0.6666666666666666,
+    "precision": 0.6833333333333333,
+    "recall": 0.6333333333333333,
+    "f1_score": 0.638095238095238,
+    "macro_f1": 0.638095238095238,
+    "weighted_f1": 0.6587301587301587,
+    "weighted_precision": 0.6875,
+    "weighted_recall": 0.6666666666666666,
+    "per_class_precision": {
+      "Billing Inquiry": 0.666667,
+      "Cancellation Request": 1.0,
+      "Product Inquiry": 0.5,
+      "Refund Request": 0.75,
+      "Technical Issue": 0.5
+    },
+    "per_class_recall": {
+      "Billing Inquiry": 0.666667,
+      "Cancellation Request": 0.5,
+      "Product Inquiry": 0.5,
+      "Refund Request": 1.0,
+      "Technical Issue": 0.5
+    },
+    "per_class_f1": {
+      "Billing Inquiry": 0.666667,
+      "Cancellation Request": 0.666667,
+      "Product Inquiry": 0.5,
+      "Refund Request": 0.857143,
+      "Technical Issue": 0.5
+    },
+    "classification_report": "                      precision    recall  f1-score   support\n\n     Billing Inquiry       0.67      0.67      0.67         3\nCancellation Request       1.00      0.50      0.67         2\n     Product Inquiry       0.50      0.50      0.50         2\n      Refund Request       0.75      1.00      0.86         3\n     Technical Issue       0.50      0.50      0.50         2\n\n            accuracy                           0.67        12\n           macro avg       0.68      0.63      0.64        12\n        weighted avg       0.69      0.67      0.66        12\n",
+    "labels": [
+      "Billing Inquiry",
+      "Cancellation Request",
+      "Product Inquiry",
+      "Refund Request",
+      "Technical Issue"
+    ],
+    "confusion_matrix": [
+      [
+        2,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        3,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        1
+      ]
+    ]
+  },
+  "Linear_SVC": {
+    "accuracy": 0.6666666666666666,
+    "precision": 0.6833333333333333,
+    "recall": 0.6333333333333333,
+    "f1_score": 0.638095238095238,
+    "macro_f1": 0.638095238095238,
+    "weighted_f1": 0.6587301587301587,
+    "weighted_precision": 0.6875,
+    "weighted_recall": 0.6666666666666666,
+    "per_class_precision": {
+      "Billing Inquiry": 0.666667,
+      "Cancellation Request": 1.0,
+      "Product Inquiry": 0.5,
+      "Refund Request": 0.75,
+      "Technical Issue": 0.5
+    },
+    "per_class_recall": {
+      "Billing Inquiry": 0.666667,
+      "Cancellation Request": 0.5,
+      "Product Inquiry": 0.5,
+      "Refund Request": 1.0,
+      "Technical Issue": 0.5
+    },
+    "per_class_f1": {
+      "Billing Inquiry": 0.666667,
+      "Cancellation Request": 0.666667,
+      "Product Inquiry": 0.5,
+      "Refund Request": 0.857143,
+      "Technical Issue": 0.5
+    },
+    "classification_report": "                      precision    recall  f1-score   support\n\n     Billing Inquiry       0.67      0.67      0.67         3\nCancellation Request       1.00      0.50      0.67         2\n     Product Inquiry       0.50      0.50      0.50         2\n      Refund Request       0.75      1.00      0.86         3\n     Technical Issue       0.50      0.50      0.50         2\n\n            accuracy                           0.67        12\n           macro avg       0.68      0.63      0.64        12\n        weighted avg       0.69      0.67      0.66        12\n",
+    "labels": [
+      "Billing Inquiry",
+      "Cancellation Request",
+      "Product Inquiry",
+      "Refund Request",
+      "Technical Issue"
+    ],
+    "confusion_matrix": [
+      [
+        2,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        3,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        1
+      ]
+    ]
+  }
+}

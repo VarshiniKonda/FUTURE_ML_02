@@ -7,11 +7,6 @@ import numpy as np
 import pandas as pd
 
 
-DATASET_URL = (
-    "https://huggingface.co/datasets/gorkemsevinc/customer_support_tickets/"
-    "resolve/main/data/train-00000-of-00001.parquet"
-)
-
 COLUMN_ALIASES = {
     "subject": ["ticket subject", "subject", "title", "summary"],
     "description": ["combined text", "description", "ticket description", "body", "message", "customer email"],
@@ -94,6 +89,12 @@ def clean_dataset(frame: pd.DataFrame, mapping: dict) -> tuple[pd.DataFrame, dic
 
     cleaned["ticket_category"] = cleaned["ticket_category"].str.replace(r"\s+", " ", regex=True)
     cleaned["ticket_category"] = cleaned["ticket_category"].str.title()
+    kind_column = _match_column(cleaned.columns, ["dataset kind"])
+    dataset_kind = "authorized-user"
+    if kind_column:
+        kinds = cleaned[kind_column].dropna().astype(str).str.strip().str.lower().unique()
+        if len(kinds) == 1 and kinds[0] == "synthetic-demo":
+            dataset_kind = "synthetic-demo"
     cleaned = cleaned[
         cleaned["ticket_text"].str.strip().ne("")
         & cleaned["ticket_category"].str.strip().ne("")
@@ -106,8 +107,7 @@ def clean_dataset(frame: pd.DataFrame, mapping: dict) -> tuple[pd.DataFrame, dic
         "rows_after": int(len(cleaned)),
         "missing_values_before": missing_before,
         "duplicates_before": duplicate_before,
-        "source_url": DATASET_URL,
-        "dataset_kind": "real-public",
+        "dataset_kind": dataset_kind,
     }
     return cleaned.reset_index(drop=True), stats
 
