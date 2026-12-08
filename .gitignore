@@ -1,0 +1,36 @@
+# Python environments and bytecode
+.venv/
+venv/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+
+# Test and application caches
+.pytest_cache/
+.streamlit/
+*.cache
+
+# Local environment settings and secrets
+.env
+.env.*
+!.env.example
+secrets/
+
+# Temporary and editor files
+*.tmp
+*.temp
+*.swp
+*.bak
+*.log
+.DS_Store
+Thumbs.db
+
+# Local datasets are not redistributed. The source data includes customer
+# email fields and its dataset card does not state a redistribution license.
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*.csv
+
+# Unneeded pickle exports (model pipelines use joblib and are kept).
+*.pkl
+support_tickets.parquet

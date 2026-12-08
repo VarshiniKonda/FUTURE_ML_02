@@ -1,0 +1,230 @@
+{
+  "Naive_Bayes": {
+    "accuracy": 0.19539551357733176,
+    "precision": 0.19562269397441767,
+    "recall": 0.19360332378006367,
+    "f1_score": 0.18969877719429587,
+    "macro_f1": 0.18969877719429587,
+    "weighted_f1": 0.1906184040258661,
+    "weighted_precision": 0.195592157555015,
+    "weighted_recall": 0.19539551357733176,
+    "per_class_precision": {
+      "Billing Inquiry": 0.193069,
+      "Cancellation Request": 0.175074,
+      "Product Inquiry": 0.210762,
+      "Refund Request": 0.197895,
+      "Technical Issue": 0.201313
+    },
+    "per_class_recall": {
+      "Billing Inquiry": 0.119266,
+      "Cancellation Request": 0.174041,
+      "Product Inquiry": 0.143293,
+      "Refund Request": 0.267806,
+      "Technical Issue": 0.26361
+    },
+    "per_class_f1": {
+      "Billing Inquiry": 0.147448,
+      "Cancellation Request": 0.174556,
+      "Product Inquiry": 0.170599,
+      "Refund Request": 0.227603,
+      "Technical Issue": 0.228288
+    },
+    "classification_report": "                      precision    recall  f1-score   support\n\n     Billing Inquiry       0.19      0.12      0.15       327\nCancellation Request       0.18      0.17      0.17       339\n     Product Inquiry       0.21      0.14      0.17       328\n      Refund Request       0.20      0.27      0.23       351\n     Technical Issue       0.20      0.26      0.23       349\n\n            accuracy                           0.20      1694\n           macro avg       0.20      0.19      0.19      1694\n        weighted avg       0.20      0.20      0.19      1694\n",
+    "labels": [
+      "Billing Inquiry",
+      "Cancellation Request",
+      "Product Inquiry",
+      "Refund Request",
+      "Technical Issue"
+    ],
+    "confusion_matrix": [
+      [
+        39,
+        64,
+        56,
+        96,
+        72
+      ],
+      [
+        46,
+        59,
+        38,
+        100,
+        96
+      ],
+      [
+        39,
+        56,
+        47,
+        83,
+        103
+      ],
+      [
+        42,
+        76,
+        45,
+        94,
+        94
+      ],
+      [
+        36,
+        82,
+        37,
+        102,
+        92
+      ]
+    ]
+  },
+  "Logistic_Regression": {
+    "accuracy": 0.19539551357733176,
+    "precision": 0.1961414534223605,
+    "recall": 0.1951200200700287,
+    "f1_score": 0.19524794767811324,
+    "macro_f1": 0.19524794767811324,
+    "weighted_f1": 0.1956525345908228,
+    "weighted_precision": 0.19668292922621644,
+    "weighted_recall": 0.19539551357733176,
+    "per_class_precision": {
+      "Billing Inquiry": 0.176301,
+      "Cancellation Request": 0.182519,
+      "Product Inquiry": 0.182965,
+      "Refund Request": 0.230061,
+      "Technical Issue": 0.208861
+    },
+    "per_class_recall": {
+      "Billing Inquiry": 0.186544,
+      "Cancellation Request": 0.20944,
+      "Product Inquiry": 0.176829,
+      "Refund Request": 0.213675,
+      "Technical Issue": 0.189112
+    },
+    "per_class_f1": {
+      "Billing Inquiry": 0.181278,
+      "Cancellation Request": 0.195055,
+      "Product Inquiry": 0.179845,
+      "Refund Request": 0.221566,
+      "Technical Issue": 0.198496
+    },
+    "classification_report": "                      precision    recall  f1-score   support\n\n     Billing Inquiry       0.18      0.19      0.18       327\nCancellation Request       0.18      0.21      0.20       339\n     Product Inquiry       0.18      0.18      0.18       328\n      Refund Request       0.23      0.21      0.22       351\n     Technical Issue       0.21      0.19      0.20       349\n\n            accuracy                           0.20      1694\n           macro avg       0.20      0.20      0.20      1694\n        weighted avg       0.20      0.20      0.20      1694\n",
+    "labels": [
+      "Billing Inquiry",
+      "Cancellation Request",
+      "Product Inquiry",
+      "Refund Request",
+      "Technical Issue"
+    ],
+    "confusion_matrix": [
+      [
+        61,
+        76,
+        67,
+        74,
+        49
+      ],
+      [
+        91,
+        71,
+        63,
+        58,
+        56
+      ],
+      [
+        61,
+        69,
+        58,
+        60,
+        80
+      ],
+      [
+        68,
+        78,
+        65,
+        75,
+        65
+      ],
+      [
+        65,
+        95,
+        64,
+        59,
+        66
+      ]
+    ]
+  },
+  "Linear_SVC": {
+    "accuracy": 0.20365997638724911,
+    "precision": 0.20255753847463934,
+    "recall": 0.20337894946410623,
+    "f1_score": 0.20260272050369577,
+    "macro_f1": 0.20260272050369577,
+    "weighted_f1": 0.20280511445374658,
+    "weighted_precision": 0.2026765403589297,
+    "weighted_recall": 0.20365997638724911,
+    "per_class_precision": {
+      "Billing Inquiry": 0.218391,
+      "Cancellation Request": 0.190909,
+      "Product Inquiry": 0.182456,
+      "Refund Request": 0.208211,
+      "Technical Issue": 0.212821
+    },
+    "per_class_recall": {
+      "Billing Inquiry": 0.232416,
+      "Cancellation Request": 0.185841,
+      "Product Inquiry": 0.158537,
+      "Refund Request": 0.202279,
+      "Technical Issue": 0.237822
+    },
+    "per_class_f1": {
+      "Billing Inquiry": 0.225185,
+      "Cancellation Request": 0.188341,
+      "Product Inquiry": 0.169657,
+      "Refund Request": 0.205202,
+      "Technical Issue": 0.224628
+    },
+    "classification_report": "                      precision    recall  f1-score   support\n\n     Billing Inquiry       0.22      0.23      0.23       327\nCancellation Request       0.19      0.19      0.19       339\n     Product Inquiry       0.18      0.16      0.17       328\n      Refund Request       0.21      0.20      0.21       351\n     Technical Issue       0.21      0.24      0.22       349\n\n            accuracy                           0.20      1694\n           macro avg       0.20      0.20      0.20      1694\n        weighted avg       0.20      0.20      0.20      1694\n",
+    "labels": [
+      "Billing Inquiry",
+      "Cancellation Request",
+      "Product Inquiry",
+      "Refund Request",
+      "Technical Issue"
+    ],
+    "confusion_matrix": [
+      [
+        76,
+        57,
+        69,
+        68,
+        57
+      ],
+      [
+        77,
+        63,
+        57,
+        68,
+        74
+      ],
+      [
+        61,
+        63,
+        52,
+        61,
+        91
+      ],
+      [
+        66,
+        72,
+        57,
+        71,
+        85
+      ],
+      [
+        68,
+        75,
+        50,
+        73,
+        83
+      ]
+    ]
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "Naive_Bayes": {
+    "accuracy": 0.4952774498229044,
+    "precision": 0.16577751432523216,
+    "recall": 0.3317516805061289,
+    "f1_score": 0.22108036890645585,
+    "macro_f1": 0.22108036890645585,
+    "weighted_f1": 0.3300544586566864,
+    "weighted_precision": 0.24749193254339563,
+    "weighted_recall": 0.4952774498229044,
+    "per_class_precision": {
+      "High": 0.497333,
+      "Low": 0.0,
+      "Medium": 0.0
+    },
+    "per_class_recall": {
+      "High": 0.995255,
+      "Low": 0.0,
+      "Medium": 0.0
+    },
+    "per_class_f1": {
+      "High": 0.663241,
+      "Low": 0.0,
+      "Medium": 0.0
+    },
+    "classification_report": "              precision    recall  f1-score   support\n\n        High       0.50      1.00      0.66       843\n         Low       0.00      0.00      0.00       413\n      Medium       0.00      0.00      0.00       438\n\n    accuracy                           0.50      1694\n   macro avg       0.17      0.33      0.22      1694\nweighted avg       0.25      0.50      0.33      1694\n",
+    "labels": [
+      "High",
+      "Low",
+      "Medium"
+    ],
+    "confusion_matrix": [
+      [
+        839,
+        0,
+        4
+      ],
+      [
+        411,
+        0,
+        2
+      ],
+      [
+        437,
+        1,
+        0
+      ]
+    ]
+  },
+  "Logistic_Regression": {
+    "accuracy": 0.3565525383707202,
+    "precision": 0.333409617785527,
+    "recall": 0.3337968149517998,
+    "f1_score": 0.3321388670198349,
+    "macro_f1": 0.3321388670198349,
+    "weighted_f1": 0.36259551290787123,
+    "weighted_precision": 0.3718768206364986,
+    "weighted_recall": 0.3565525383707202,
+    "per_class_precision": {
+      "High": 0.488435,
+      "Low": 0.238289,
+      "Medium": 0.273504
+    },
+    "per_class_recall": {
+      "High": 0.42586,
+      "Low": 0.283293,
+      "Medium": 0.292237
+    },
+    "per_class_f1": {
+      "High": 0.455006,
+      "Low": 0.25885,
+      "Medium": 0.282561
+    },
+    "classification_report": "              precision    recall  f1-score   support\n\n        High       0.49      0.43      0.46       843\n         Low       0.24      0.28      0.26       413\n      Medium       0.27      0.29      0.28       438\n\n    accuracy                           0.36      1694\n   macro avg       0.33      0.33      0.33      1694\nweighted avg       0.37      0.36      0.36      1694\n",
+    "labels": [
+      "High",
+      "Low",
+      "Medium"
+    ],
+    "confusion_matrix": [
+      [
+        359,
+        247,
+        237
+      ],
+      [
+        193,
+        117,
+        103
+      ],
+      [
+        183,
+        127,
+        128
+      ]
+    ]
+  },
+  "Linear_SVC": {
+    "accuracy": 0.39964580873671784,
+    "precision": 0.3411786881595318,
+    "recall": 0.3399386054403501,
+    "f1_score": 0.3381098850727063,
+    "macro_f1": 0.3381098850727063,
+    "weighted_f1": 0.3870498672411156,
+    "weighted_precision": 0.37977561769982016,
+    "weighted_recall": 0.39964580873671784,
+    "per_class_precision": {
+      "High": 0.497972,
+      "Low": 0.265896,
+      "Medium": 0.259669
+    },
+    "per_class_recall": {
+      "High": 0.582444,
+      "Low": 0.22276,
+      "Medium": 0.214612
+    },
+    "per_class_f1": {
+      "High": 0.536905,
+      "Low": 0.242424,
+      "Medium": 0.235
+    },
+    "classification_report": "              precision    recall  f1-score   support\n\n        High       0.50      0.58      0.54       843\n         Low       0.27      0.22      0.24       413\n      Medium       0.26      0.21      0.23       438\n\n    accuracy                           0.40      1694\n   macro avg       0.34      0.34      0.34      1694\nweighted avg       0.38      0.40      0.39      1694\n",
+    "labels": [
+      "High",
+      "Low",
+      "Medium"
+    ],
+    "confusion_matrix": [
+      [
+        491,
+        169,
+        183
+      ],
+      [
+        236,
+        92,
+        85
+      ],
+      [
+        259,
+        85,
+        94
+      ]
+    ]
+  }
+}
