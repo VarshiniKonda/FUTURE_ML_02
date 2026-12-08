@@ -1,5 +1,6 @@
 """Reusable single-ticket and batch prediction utilities."""
 
+import re
 from pathlib import Path
 from typing import Iterable
 
@@ -24,6 +25,12 @@ URGENCY_TERMS = {
     "data loss": "The ticket reports possible data loss.",
     "refund": "The ticket requests a refund.",
 }
+
+
+def _normalize_column_name(column: object) -> str:
+    """Normalize CSV headers, including BOMs and irregular whitespace."""
+    normalized = str(column).replace("\ufeff", "").strip().casefold()
+    return re.sub(r"\s+", " ", normalized)
 
 
 class TicketPredictor:
@@ -83,15 +90,24 @@ class TicketPredictor:
 
     def predict_batch(self, frame: pd.DataFrame) -> pd.DataFrame:
         """Predict a batch using subject/description or flexible text columns."""
-        columns = {str(c).strip().lower(): c for c in frame.columns}
-        subject_col = next((columns[name] for name in ("subject", "ticket subject", "title") if name in columns), None)
+        columns = {_normalize_column_name(column): column for column in frame.columns}
+        subject_col = next(
+            (columns[name] for name in ("subject", "ticket_subject", "ticket subject", "title") if name in columns),
+            None,
+        )
         description_col = next(
-            (columns[name] for name in ("description", "ticket description", "body", "message", "customer email", "combined text")
+            (columns[name] for name in (
+                "description", "ticket_description", "ticket description",
+                "body", "message", "customer email", "combined text",
+            )
              if name in columns),
             None,
         )
         if subject_col is None and description_col is None:
-            raise ValueError("CSV needs a Subject or Description column.")
+            raise ValueError(
+                "CSV needs at least one usable text column: Subject, ticket_subject, "
+                "Description, or ticket_description."
+            )
         output = frame.copy()
         categories = []
         priorities = []

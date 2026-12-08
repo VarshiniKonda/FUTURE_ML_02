@@ -127,7 +127,7 @@ elif page == "Batch Prediction":
     uploaded = st.file_uploader("Upload a CSV file", type=["csv"])
     if uploaded is not None:
         try:
-            batch = pd.read_csv(uploaded)
+            batch = pd.read_csv(uploaded, encoding="utf-8-sig")
             st.subheader("Input Preview")
             st.dataframe(batch.head(), use_container_width=True)
             if st.button("Generate Predictions", type="primary"):

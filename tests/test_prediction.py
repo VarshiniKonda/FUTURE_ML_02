@@ -1,5 +1,6 @@
 import joblib
 import pandas as pd
+import pytest
 
 from src.predict import TicketPredictor
 
@@ -65,13 +66,79 @@ def test_missing_models_report_clear_error(tmp_path):
         assert "python main.py" in str(exc)
 
 
-def test_batch_prediction(tmp_path):
+@pytest.mark.parametrize(
+    ("subject_header", "description_header"),
+    [
+        ("Subject", "Description"),
+        ("subject", "description"),
+        ("ticket_subject", "ticket_description"),
+        ("  Subject  ", "  Description  "),
+        ("\ufeffSubject", "\ufeffDescription"),
+        ("Subject", ""),
+        ("", "Description"),
+    ],
+)
+def test_batch_prediction_accepts_header_variants(
+    tmp_path, subject_header, description_header
+):
     predictor = make_predictor(tmp_path)
-    batch = pd.DataFrame({
-        "subject": ["Urgent invoice", "Login problem"],
-        "description": ["Charged twice", "Cannot log in"],
-    })
+    values = {}
+    if subject_header:
+        values[subject_header] = ["Urgent invoice"]
+    if description_header:
+        values[description_header] = ["Charged twice"]
+    batch = pd.DataFrame(values)
     result = predictor.predict_batch(batch)
-    assert len(result) == 2
+    assert len(result) == 1
     assert "predicted_category" in result
     assert "predicted_priority" in result
+    assert list(result.columns[:len(batch.columns)]) == list(batch.columns)
+
+
+def test_batch_prediction_passes_both_fields_without_changing_input(tmp_path, monkeypatch):
+    predictor = make_predictor(tmp_path)
+    batch = pd.DataFrame({
+        "Subject": ["Payment failure"],
+        "Description": ["The payment did not complete."],
+    })
+    original = batch.copy(deep=True)
+    received = []
+
+    def fake_predict_ticket(subject, description):
+        received.append((subject, description))
+        return {
+            "predicted_category": "Billing",
+            "predicted_priority": "High",
+            "priority_explanation": "Test explanation.",
+        }
+
+    monkeypatch.setattr(predictor, "predict_ticket", fake_predict_ticket)
+    predictions = predictor.predict_batch(batch)
+
+    assert received == [("Payment failure", "The payment did not complete.")]
+    pd.testing.assert_frame_equal(batch, original)
+    assert predictions.loc[0, "predicted_category"] == "Billing"
+
+
+def test_batch_prediction_reads_bom_demo_csv(tmp_path):
+    predictor = make_predictor(tmp_path)
+    demo_csv = tmp_path / "batch_test.csv"
+    demo_csv.write_text(
+        "Subject,Description\nPayment failure,Payment was not confirmed.\n",
+        encoding="utf-8-sig",
+    )
+    batch = pd.read_csv(demo_csv, encoding="utf-8-sig")
+    original = batch.copy(deep=True)
+
+    predictions = predictor.predict_batch(batch)
+
+    assert len(predictions) == 1
+    assert predictions["predicted_category"].ne("").all()
+    assert predictions["predicted_priority"].isin(["High", "Medium", "Low"]).all()
+    pd.testing.assert_frame_equal(batch, original)
+
+
+def test_batch_prediction_rejects_missing_text_columns(tmp_path):
+    predictor = make_predictor(tmp_path)
+    with pytest.raises(ValueError, match="at least one usable text column"):
+        predictor.predict_batch(pd.DataFrame({"Ticket ID": ["demo-1"]}))
